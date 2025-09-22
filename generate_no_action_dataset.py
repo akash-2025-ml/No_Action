@@ -148,8 +148,9 @@ def generate_detection_signals(num_records, border_case=False):
         # SSL validity - mostly valid
         record['ssl_validity_status'] = random.choice(['valid', 'valid', 'valid', 'no_ssl'])
         
-        # Analysis of QR code
-        record['Analysis of the qrcode if present'] = 2  # No QR code
+        # Analysis of QR code (0 = no QR code, 1 = safe QR code)
+        # For No Action emails, mostly no QR codes (0), occasionally safe QR codes (1)
+        record['Analysis of the qrcode if present'] = random.choice([0, 0, 0, 0, 0, 0, 0, 1, 1, 1])  # 70% no QR, 30% safe QR
         
         # Classification
         record['Classification'] = 'No Action'
